@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings - Bill Splitter</title>
+    <link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+    <header>
+        <img id="logo" src="images/bill.png" alt="Bill's Splitter Logo"/>
+        <h1>Bill's Splitter</h1>
+      </header>
+    
+
+    <main class="container">
+        <h1>Settings</h1>
+
+        <div id="settings-content">
+            <form id="profile-form">
+                <label for="displayName">Display Name</label>
+                <input type="text" id="displayName" name="displayName">
+
+                <label for="userUsername">Username</label>
+                <input type="text" id="userUsername" name="userUsername">
+
+                <label for="userEmail">Email</label>
+                <p id="userEmail"></p>
+
+                <button type="submit" class="btn-primary">Update Profile</button>
+            </form>
+        </div>
+
+        <button id="logoutBtn" class="btn-danger">Logout</button>
+    </main>
+
+
+    <footer>
+        <nav>
+            <a href="groups.html"><img class="nav-icon" src="images/home.png" alt="groups icon"/></a>
+            <a href="add-bill.html"><img class="nav-icon" src="images/money.png" alt="bill page icon"/></a>
+            <a href="settings.html" class="active"><img class="nav-icon" src="images/setting.png" alt="Settings icon"/></a>
+        </nav>
+      </footer>
+    
+      <aside id="notificationsPanel" class="panel slide-panel">
+        <button id="closeNotifications" class="close-btn">&times;</button>
+        <h2>Notifications</h2>
+        <div class="notification-section">
+            <h3>Payments Received</h3>
+            <ul id="recentPaymentsList"></ul>
+            <p class="total-received">Total Received: <span id="totalReceivedAmount">£0.00</span></p>
+        </div>
+        
+        <div class="notification-section">
+            <h3>Other Notifications</h3>
+            <ul id="otherNotificationsList"></ul>
+        </div>
+    </aside>
+    <div id="overlay"></div>
+
+    <script type="module" src="./settings.js"></script>
+    <script type="module" src="./shared-ui.js"></script>
+</body>
+</html>

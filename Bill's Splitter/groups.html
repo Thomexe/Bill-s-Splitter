@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Groups - Bill Splitter</title>
+    <link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+  <header>
+    <img id="logo" src="images/bill.png" alt="Bill's Splitter Logo"/>
+    <h1>Bill's Splitter</h1>
+  </header>
+
+    <main class="container">
+        <button id="newGroupBtn" class="btn-primary">New Group</button>
+        <section class="card">
+            <h1>Manage Your Groups</h1>
+            <div id="groupsList" class="groups-container"></div>
+        </section>
+
+        <div class="form-container" id="createGroupFormContainer" style="display: none;">
+            <h2>Create a New Group</h2>
+            <form id="createGroupForm">
+                <input type="text" id="groupName" placeholder="Group Name" required>
+                <img id="groupImagePreview" src="images/default-group.png" alt="Group image preview" style="width: 100px; height: 100px; border-radius: 50%; display: block; margin: 10px auto;">
+                <input type="file" id="groupImageInput" accept="image/*" capture="user" style="display: none;">
+                <button type="button" id="captureImageBtn">Capture Group Image</button>
+                <div id="friendSearchContainer">
+                    <input type="text" id="friendSearchInput" placeholder="Search for friends to add...">
+                    <div id="friendSearchResults"></div>
+                </div>
+                <div id="selectedFriends" class="members-container"></div>
+                <button type="submit">Create Group</button>
+                <button type="button" id="cancelGroupCreation">Cancel</button>
+            </form>
+        </div>
+
+        <!-- Group Details Modal -->
+        <div id="groupDetailsModal" class="modal" style="display: none;">
+            <div class="modal-content">
+                <span class="close-button">&times;</span>
+                <h2 id="modalGroupName"></h2>
+                <div id="modalMemberList"></div>
+                <button id="leaveGroupBtn">Leave Group</button>
+                <button id="addMemberBtn">Add Member</button>
+                <div id="addMemberSection" style="display: none;">
+                    <input type="text" id="modalMemberSearchInput" placeholder="Search by username">
+                    <div id="modalMemberSearchResults"></div>
+                    <div id="modalSelectedMembers"></div>
+                    <button id="confirmAddMembersBtn">Confirm Add</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+      <nav>
+          <a href="groups.html"><img class="nav-icon" src="images/home.png" alt="groups icon"/></a>
+          <a href="add-bill.html"><img class="nav-icon" src="images/money.png" alt="bill page icon"/></a>
+          <a href="settings.html" class="active"><img class="nav-icon" src="images/setting.png" alt="Settings icon"/></a>
+      </nav>
+    </footer>
+
+    <aside id="notificationsPanel" class="panel slide-panel">
+        <button id="closeNotifications" class="close-btn">&times;</button>
+        <h2>Notifications</h2>
+        <div class="notification-section">
+            <h3>Payments Received</h3>
+            <ul id="recentPaymentsList"></ul>
+            <p class="total-received">Total Received: <span id="totalReceivedAmount">£0.00</span></p>
+        </div>
+        
+        <div class="notification-section">
+            <h3>Other Notifications</h3>
+            <ul id="otherNotificationsList"></ul>
+        </div>
+    </aside>
+    <div id="overlay"></div>
+
+    <script type="module" src="./groups.js?v=2"></script>
+    <script type="module" src="./shared-ui.js"></script>
+
+</body>
+</html>

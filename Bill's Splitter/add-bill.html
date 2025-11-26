@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Bill - Bill Splitter</title>
+    <link rel="stylesheet" href="style-v2.css">
+</head>
+<body>
+    <header>
+        <img id="logo" src="images/bill.png" alt="Bill's Splitter Logo"/>
+        <h1>Bill's Splitter</h1>
+      </header>
+    
+
+    <main class="container">
+        <div class="card">
+            <h3>Debts Owed</h3>
+            <ul id="debtsOwedList"></ul>
+        </div>
+
+        <div id="billTypeSelection" class="card">
+            <h1>Add a New Bill</h1>
+            <p>How would you like to split this bill?</p>
+            <div class="bill-options">
+                <button id="oneTimeBillBtn" class="btn-primary">One-Time Bill</button>
+                <button id="groupBillBtn" class="btn-primary">Group Bill</button>
+                <button id="recurringBillBtn" class="btn-primary">Recurring Bill</button>
+            </div>
+        </div>
+
+        <!-- One-Time Bill Form -->
+        <form id="oneTimeBillForm" style="display: none;">
+            <button type="button" class="back-btn" id="backToSelectionBtn">&larr; Back</button>
+            <h2>One-Time Bill</h2>
+            <input type="text" id="oneTimeBillReference" placeholder="What is this for? (e.g., Dinner, Rent)">
+            <div class="split-mode-toggle">
+                <button type="button" id="split-evenly-btn" class="active">Split Evenly</button>
+                <button type="button" id="split-unevenly-btn">Split Unevenly</button>
+            </div>
+            <input type="number" id="billAmount" placeholder="Total Bill Amount" required>
+            <div id="friendSearchContainer">
+                <input type="text" id="friendSearchInput" placeholder="Search for friends to add...">
+                <div id="friendSearchResults"></div>
+            </div>
+            <div id="selectedFriends" class="members-container"></div>
+            <div id="uneven-split-details" style="display: none;">
+                <!-- Dynamic content for uneven split -->
+            </div>
+            <button type="submit">Create Bill</button>
+        </form>
+
+        <!-- Group Bill Form -->
+        <form id="groupBillForm" style="display: none;">
+            <button type="button" class="back-btn" id="backToSelectionBtnGroup">&larr; Back</button>
+            <h2>Group Bill</h2>
+            <input type="text" id="groupBillReference" placeholder="What is this for? (e.g., Monthly Groceries)">
+            <select id="groupSelect" required></select>
+            <input type="number" id="groupBillAmount" placeholder="Total Bill Amount" required>
+            <button type="submit">Add Group Bill</button>
+        </form>
+
+        <!-- Recurring Bill Form -->
+        <form id="recurringBillForm" style="display:none;">
+            <button type="button" class="back-btn" id="backToSelectionBtnRecurring">&larr; Back</button>
+            <h2>Set Up a Recurring Bill</h2>
+            <input type="text" id="recurringBillReference" placeholder="What is this for? (e.g., Netflix Subscription)">
+            <select id="recurringGroupSelect" required>
+                <option value="">Select a Group</option>
+            </select>
+            <input type="number" id="recurringGroupBillAmount" placeholder="Total Bill Amount" required>
+            <select id="recurringIncrement" required>
+                <option value="weekly">Weekly</option>
+                <option value="4weekly">Every 4 Weeks</option>
+                <option value="monthly">Monthly</option>
+            </select>
+            <button type="submit">Create Recurring Bill</button>
+        </form>
+
+    </main>
+
+    <footer>
+        <nav>
+            <a href="groups.html"><img class="nav-icon" src="images/home.png" alt="groups icon"/></a>
+            <a href="add-bill.html"><img class="nav-icon" src="images/money.png" alt="bill page icon"/></a>
+            <a href="settings.html" class="active"><img class="nav-icon" src="images/setting.png" alt="Settings icon"/></a>
+        </nav>
+      </footer>
+    
+
+    <aside id="notificationsPanel" class="panel slide-panel">
+        <button id="closeNotifications" class="close-btn">&times;</button>
+        <h2>Notifications</h2>
+        <div class="notification-section">
+            <h3>Payments Received</h3>
+            <ul id="recentPaymentsList"></ul>
+            <p class="total-received">Total Received: <span id="totalReceivedAmount">£0.00</span></p>
+        </div>
+        
+        <div class="notification-section">
+            <h3>Other Notifications</h3>
+            <ul id="otherNotificationsList"></ul>
+        </div>
+    </aside>
+    <div id="overlay"></div>
+
+    <script type="module" src="add-bill.js"></script>
+    <script type="module" src="shared-ui.js"></script>
+</body>
+</html>

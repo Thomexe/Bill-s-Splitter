@@ -1,0 +1,23 @@
+{
+  "name": "Bill's Splitter",
+  "short_name": "BillSplit",
+  "description": "A simple app to split bills with friends and groups.",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#f8f9fa",
+  "theme_color": "#4a4e69",
+  "icons": [
+    {
+      "src": "images/bill.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "images/bill.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

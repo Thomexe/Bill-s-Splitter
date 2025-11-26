@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login or Register — Bill's Splitter</title>
+  <link rel="stylesheet" href="style-v2.css" />
+  <link rel="manifest" href="manifest.json" crossorigin="use-credentials" />
+</head>
+<body>
+  <header>
+    <img id="logo" src="images/bill.png" alt="Bill's Splitter Logo"/>
+    <h1>Bill's Splitter</h1>
+  </header>
+
+  <main>
+    <section id="authSection" class="card">
+      <div id="authTabs">
+        <button id="btnShowLogin" class="btn-primary">Sign In</button>
+        <button id="btnShowRegister" class="btn-primary">Register</button>
+      </div>
+
+      <form id="loginForm">
+        <input type="email" id="loginEmail" name="loginEmail" placeholder="Email" required />
+        <input type="password" id="loginPassword" name="loginPassword" placeholder="Password" required />
+        <button type="submit" class="btn-primary">Login</button>
+      </form>
+
+      <form id="registerForm" style="display: none;">
+        <input type="text" id="registerFullName" name="registerFullName" placeholder="Full Name" required />
+        <input type="text" id="registerUsername" name="registerUsername" placeholder="Username" required />
+        <input type="email" id="registerEmail" name="registerEmail" placeholder="Email" required />
+        <input type="password" id="registerPassword" name="registerPassword" placeholder="Password" required />
+        <input type="password" id="registerConfirmPassword" name="registerConfirmPassword" placeholder="Confirm Password" required />
+        <button type="submit">Register</button>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./auth.js"></script>
+</body>
+</html>
